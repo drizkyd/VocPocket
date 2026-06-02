@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive English for Vocational Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+        }
+
+        nav button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        nav button:not(.active) {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .hero {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .feature-card .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Majors Grid */
+        .majors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .major-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-size: 16px;
+        }
+
+        .major-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .major-btn.perhotelan { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .major-btn.tataBusana { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .major-btn.tataBoga { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .major-btn.kecantikan { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; }
+        .major-btn.pariwisata { background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); }
+
+        /* Vocabulary Card */
+        .vocab-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            margin: 20px 0;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .vocab-card .image {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .vocab-card .word {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .vocab-card .pronunciation {
+            font-size: 18px;
+            color: #999;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .vocab-card .meaning {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .vocab-card .example {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .quiz-question {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            font-size: 16px;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .quiz-option.correct {
+            border-color: #4caf50;
+            background: #4caf50;
+            color: white;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #f44336;
+            background: #f44336;
+            color: white;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* Progress */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+
+        /* Feedback */
+        .feedback {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .vocab-card {
+                min-height: 300px;
+            }
+
+            .vocab-card .image {
+                font-size: 60px;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo" onclick="showPage('home')">🌍 Interactive English</div>
+            <div>
+                <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showPage('vocabulary')">📚 Vocabulary</button>
+                <button class="nav-btn" onclick="showPage('quiz')">🎮 Quiz</button>
+                <button class="nav-btn" onclick="showPage('practice')">💬 Practice</button>
+            </div>
+        </nav>
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>🌍 Interactive English for Vocational Students</h1>
+                <p>Belajar Bahasa Inggris untuk Dunia Kerja Anda</p>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="icon">📚</div>
+                    <h3>Vocabulary Lessons</h3>
+                    <p>Pelajari kosakata dengan flip cards interaktif</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎮</div>
+                    <h3>Quiz Game</h3>
+                    <p>Uji pemahaman dengan quiz yang menyenangkan</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💬</div>
+                    <h3>Practical Activities</h3>
+                    <p>Latih percakapan dengan skenario kerja nyata</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vocabulary Page -->
+        <div id="vocabulary" class="page">
+            <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <h2 style="text-align: center; margin-bottom: 20px;">📚 Pilih Jurusan</h2>
+                <div class="majors-grid">
+                    <button class="major-btn perhotelan" onclick="selectMajor('perhotelan')">🏨 Perhotelan</button>
+                    <button class="major-btn tataBusana" onclick="selectMajor('tataBusana')">👗 Tata Busana</button>
+                    <button class="major-btn tataBoga" onclick="selectMajor('tataBoga')">🍳 Tata Boga</button>
+                    <button class="major-btn kecantikan" onclick="selectMajor('kecantikan')">💄 Kecantikan</button>
+                    <button class="major-btn pariwisata" onclick="selectMajor('pariwisata')">✈️ Pariwisata</button>
+                </div>
+
+                <div id="vocab-display" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz" class="page">
+            <div class="quiz-container">
+                <h2 style="text-align: center; margin-bottom: 20px;">🎮 Quiz Game</h2>
+                <div class="majors-grid">
+                    <button class="major-btn perhotelan" onclick="startQuiz('perhotelan')">🏨 Perhotelan</button>
+                    <button class="major-btn tataBusana" onclick="startQuiz('tataBusana')">👗 Tata Busana</button>
+                    <button class="major-btn tataBoga" onclick="startQuiz('tataBoga')">🍳 Tata Boga</button>
+                    <button class="major-btn kecantikan" onclick="startQuiz('kecantikan')">💄 Kecantikan</button>
+                    <button class="major-btn pariwisata" onclick="startQuiz('pariwisata')">✈️ Pariwisata</button>
+                </div>
+                <div id="quiz-display" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+
+        <!-- Practice Page -->
+        <div id="practice" class="page">
+            <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <h2 style="text-align: center; margin-bottom: 20px;">💬 Praktik Percakapan</h2>
+                <div class="majors-grid">
+                    <button class="major-btn perhotelan" onclick="startPractice('perhotelan')">🏨 Perhotelan</button>
+                    <button class="major-btn tataBusana" onclick="startPractice('tataBusana')">👗 Tata Busana</button>
+                    <button class="major-btn tataBoga" onclick="startPractice('tataBoga')">🍳 Tata Boga</button>
+                    <button class="major-btn kecantikan" onclick="startPractice('kecantikan')">💄 Kecantikan</button>
+                    <button class="major-btn pariwisata" onclick="startPractice('pariwisata')">✈️ Pariwisata</button>
+                </div>
+                <div id="practice-display" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const vocabularyData = {
+            perhotelan: [
+                { word: 'Reservation', pronunciation: 'rez-er-VAY-shun', image: '🏨', meaning: 'Pemesanan kamar hotel', example: 'I need to make a reservation for two rooms.' },
+                { word: 'Check-in', pronunciation: 'chek-IN', image: '📋', meaning: 'Pendaftaran masuk', example: 'Check-in time is at 3 PM.' },
+                { word: 'Housekeeping', pronunciation: 'HOWS-kee-ping', image: '🧹', meaning: 'Layanan pembersihan kamar', example: 'Please call housekeeping to clean the room.' },
+                { word: 'Concierge', pronunciation: 'kon-see-ERZH', image: '🎩', meaning: 'Resepsionis', example: 'The concierge can help you with restaurant reservations.' },
+                { word: 'Amenities', pronunciation: 'uh-MEN-i-teez', image: '🛁', meaning: 'Fasilitas', example: 'The hotel offers excellent amenities including a spa.' }
+            ],
+            tataBusana: [
+                { word: 'Fabric', pronunciation: 'FAB-rik', image: '🧵', meaning: 'Kain', example: 'This fabric is perfect for summer dresses.' },
+                { word: 'Pattern', pronunciation: 'PAT-ern', image: '📐', meaning: 'Pola', example: 'Follow the pattern carefully when cutting the fabric.' },
+                { word: 'Seam', pronunciation: 'seem', image: '✂️', meaning: 'Jahitan', example: 'Make sure the seams are straight and even.' },
+                { word: 'Hem', pronunciation: 'hem', image: '📏', meaning: 'Kelim', example: 'The hem of the skirt needs to be adjusted.' },
+                { word: 'Embroidery', pronunciation: 'em-BROY-der-ee', image: '🎨', meaning: 'Bordir', example: 'The embroidery on this dress is beautiful.' }
+            ],
+            tataBoga: [
+                { word: 'Ingredient', pronunciation: 'in-GREE-dee-ent', image: '🥘', meaning: 'Bahan', example: 'Mix all the ingredients in a bowl.' },
+                { word: 'Chop', pronunciation: 'chop', image: '🔪', meaning: 'Mencincang', example: 'Chop the onions into small pieces.' },
+                { word: 'Simmer', pronunciation: 'SIM-er', image: '🔥', meaning: 'Merebus perlahan', example: 'Let the soup simmer for 20 minutes.' },
+                { word: 'Garnish', pronunciation: 'GAR-nish', image: '🌿', meaning: 'Hiasan makanan', example: 'Garnish the plate with fresh herbs.' },
+                { word: 'Bake', pronunciation: 'bayk', image: '🍰', meaning: 'Memanggang', example: 'Bake the cake at 350 degrees for 30 minutes.' }
+            ],
+            kecantikan: [
+                { word: 'Skincare', pronunciation: 'SKIN-kair', image: '💆', meaning: 'Perawatan kulit', example: 'A good skincare routine is essential.' },
+                { word: 'Moisturizer', pronunciation: 'MOYS-cher-eye-zer', image: '💧', meaning: 'Pelembab', example: 'Apply moisturizer to your face daily.' },
+                { word: 'Makeup', pronunciation: 'MAY-kup', image: '💄', meaning: 'Riasan', example: 'She applied makeup before the event.' },
+                { word: 'Facial', pronunciation: 'FAY-shul', image: '🧖', meaning: 'Perawatan wajah', example: 'I have a facial appointment tomorrow.' },
+                { word: 'Sunscreen', pronunciation: 'SUN-skreen', image: '☀️', meaning: 'Tabir surya', example: 'Always wear sunscreen before going outside.' }
+            ],
+            pariwisata: [
+                { word: 'Tourist', pronunciation: 'TOUR-ist', image: '🧳', meaning: 'Wisatawan', example: 'Many tourists visit this beach every year.' },
+                { word: 'Itinerary', pronunciation: 'eye-TIN-er-air-ee', image: '🗺️', meaning: 'Rencana perjalanan', example: 'Here is your itinerary for the tour.' },
+                { word: 'Landmark', pronunciation: 'LAND-mark', image: '🏛️', meaning: 'Landmark', example: 'The Eiffel Tower is a famous landmark.' },
+                { word: 'Accommodation', pronunciation: 'uh-kom-uh-DAY-shun', image: '🏨', meaning: 'Akomodasi', example: 'The accommodation includes breakfast.' },
+                { word: 'Souvenir', pronunciation: 'soo-vuh-NEER', image: '🎁', meaning: 'Souvenir', example: 'I bought a souvenir from the local market.' }
+            ]
+        };
+
+        let currentMajor = null;
+        let currentVocabIndex = 0;
+        let quizScore = 0;
+        let quizIndex = 0;
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function selectMajor(major) {
+            currentMajor = major;
+            currentVocabIndex = 0;
+            displayVocabulary();
+        }
+
+        function displayVocabulary() {
+            const vocab = vocabularyData[currentMajor][currentVocabIndex];
+            const display = document.getElementById('vocab-display');
+            
+            display.innerHTML = `
+                <div class="vocab-card">
+                    <div class="image">${vocab.image}</div>
+                    <div class="word">${vocab.word}</div>
+                    <div class="pronunciation">${vocab.pronunciation}</div>
+                    <div class="meaning">${vocab.meaning}</div>
+                    <div class="example" style="margin-top: 20px; font-style: italic;">"${vocab.example}"</div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="previousVocab()" ${currentVocabIndex === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+                    <button class="btn btn-primary" onclick="nextVocab()" ${currentVocabIndex === vocabularyData[currentMajor].length - 1 ? 'disabled' : ''}>Selanjutnya →</button>
+                </div>
+                <p style="text-align: center; margin-top: 20px; color: #666;">Kata ${currentVocabIndex + 1} dari ${vocabularyData[currentMajor].length}</p>
+            `;
+        }
+
+        function nextVocab() {
+            if (currentVocabIndex < vocabularyData[currentMajor].length - 1) {
+                currentVocabIndex++;
+                displayVocabulary();
+            }
+        }
+
+        function previousVocab() {
+            if (currentVocabIndex > 0) {
+                currentVocabIndex--;
+                displayVocabulary();
+            }
+        }
+
+        function startQuiz(major) {
+            currentMajor = major;
+            quizIndex = 0;
+            quizScore = 0;
+            displayQuiz();
+        }
+
+        function displayQuiz() {
+            const vocab = vocabularyData[currentMajor][quizIndex];
+            const allVocab = vocabularyData[currentMajor];
+            const options = [vocab.meaning];
+            
+            while (options.length < 4) {
+                const random = allVocab[Math.floor(Math.random() * allVocab.length)].meaning;
+                if (!options.includes(random)) options.push(random);
+            }
+            
+            options.sort(() => Math.random() - 0.5);
+            
+            const display = document.getElementById('quiz-display');
+            display.innerHTML = `
+                <div class="quiz-question">${vocab.image} ${vocab.word}</div>
+                <div class="quiz-options">
+                    ${options.map((opt, i) => `
+                        <button class="quiz-option" onclick="checkAnswer('${opt}', '${vocab.meaning}')">${opt}</button>
+                    `).join('')}
+                </div>
+                <p style="text-align: center; color: #666;">Pertanyaan ${quizIndex + 1} dari ${vocabularyData[currentMajor].length}</p>
+            `;
+        }
+
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                quizScore++;
+                alert('✓ Benar!');
+            } else {
+                alert('✗ Salah! Jawaban yang benar: ' + correct);
+            }
+            
+            quizIndex++;
+            if (quizIndex < vocabularyData[currentMajor].length) {
+                displayQuiz();
+            } else {
+                alert(`Quiz selesai! Skor Anda: ${quizScore}/${vocabularyData[currentMajor].length}`);
+                document.getElementById('quiz-display').innerHTML = '';
+            }
+        }
+
+        function startPractice(major) {
+            currentMajor = major;
+            const display = document.getElementById('practice-display');
+            display.innerHTML = `
+                <div style="background: #f0f0ff; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3>Skenario: Anda bekerja di industri ${major}</h3>
+                    <p>Tulis jawaban Anda dalam Bahasa Inggris:</p>
+                </div>
+                <textarea id="practice-answer" style="width: 100%; height: 150px; padding: 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px;" placeholder="Ketik jawaban Anda di sini..."></textarea>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkPractice()">Periksa Jawaban</button>
+                </div>
+            `;
+        }
+
+        function checkPractice() {
+            const answer = document.getElementById('practice-answer').value;
+            if (answer.trim().length > 0) {
+                alert('✓ Jawaban Anda bagus! Terus latih percakapan Anda.');
+            } else {
+                alert('Silakan tulis jawaban Anda terlebih dahulu.');
+            }
+        }
+    </script>
+</body>
+</html>
